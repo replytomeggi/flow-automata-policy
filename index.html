@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Privacy policy for the Flow Automata Chrome extension. No data leaves your machine.">
+  <meta name="theme-color" content="#0E1330">
+  <title>Flow Automata — Privacy Policy</title>
+  <link rel="canonical" href="./">
+  <style>
+    :root {
+      --bg:            #FAFBFE;
+      --surface:       #FFFFFF;
+      --text:          #1A1F36;
+      --text-2:        #4A5275;
+      --muted:         #7B85A8;
+      --line:          #E5E9F2;
+      --accent:        #00C4A7;
+      --accent-2:      #C8208A;
+      --shadow:        0 8px 28px rgba(15, 22, 50, 0.06);
+      --display: 'Inter', 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono:    'JetBrains Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #0B0F1F;
+        --surface: #11162B;
+        --text:    #EAEEFB;
+        --text-2:  #B3BAD4;
+        --muted:   #7B85A8;
+        --line:    #232A52;
+        --accent:  #00F5D4;
+        --accent-2:#F72585;
+        --shadow:  0 12px 40px rgba(0, 0, 0, 0.50);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .15s ease;
+    }
+    a:hover { border-bottom-color: var(--accent-2); }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .brand::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 24px 0 8px;
+      color: var(--text);
+    }
+    .updated {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 0 0 32px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      margin: 40px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    p, li { color: var(--text); }
+    p { margin: 0 0 12px; }
+
+    ul { padding-left: 22px; margin: 0 0 16px; }
+    li { margin: 6px 0; }
+    li::marker { color: var(--accent); }
+
+    .lede {
+      font-size: 16px;
+      color: var(--text-2);
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      margin: 0 0 32px;
+    }
+
+    code, .mono {
+      font-family: var(--mono);
+      font-size: 0.93em;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--accent);
+    }
+
+    .contact {
+      margin-top: 48px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .contact h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .contact ul { margin-bottom: 0; }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 32px 18px 64px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <span class="brand">Flow Automata</span>
+
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 2026-05-14</p>
+
+    <p class="lede">
+      Flow Automata does not collect, transmit, sell, share, or sync any
+      personal data. Everything the extension does happens locally in your
+      own copy of Chrome.
+    </p>
+
+    <h2>Data the extension stores locally</h2>
+    <p>
+      The following stays inside Chrome's <code>chrome.storage.local</code>
+      on your device and is never transmitted off-device by the extension:
+    </p>
+    <ul>
+      <li>Prompts you paste into the Control tab.</li>
+      <li>Filenames of reference images you select (image bytes are kept only in memory while a job runs).</li>
+      <li>Your settings (mode, aspect ratio, output resolution, concurrent prompts, random delay).</li>
+      <li>Queue state — what's pending, in-flight, completed, or failed.</li>
+      <li>Diagnostic logs (kept in-memory and cleared on extension reload).</li>
+    </ul>
+
+    <h2>Data the extension reads from web pages</h2>
+    <p>
+      While you are on <code>https://labs.google/fx/tools/flow</code>, the
+      extension reads the page's DOM in order to operate it on your behalf —
+      paste prompts, click Run, attach images, and detect when the queue
+      empties. This data is used only to drive the page and is never
+      transmitted by the extension to any third party.
+    </p>
+
+    <h2>Files the extension writes</h2>
+    <p>
+      Generated images are saved by Chrome's standard downloads API into
+      your Downloads folder, in a <code>flow-automata/&lt;job&gt;/</code>
+      subfolder, with predictable filenames matching your prompts. You
+      control these files; the extension does not upload, share, or read
+      them after writing.
+    </p>
+
+    <h2>What the extension does NOT do</h2>
+    <ul>
+      <li>No analytics, telemetry, crash reporting, or remote logging.</li>
+      <li>No third-party scripts. All extension code is bundled in the package.</li>
+      <li>No advertising or ad-network integrations.</li>
+      <li>No data sold or shared with third parties.</li>
+      <li>No access to other websites — only <code>https://labs.google/*</code>.</li>
+      <li>No access to your browsing history, tabs of other sites, cookies, or credentials.</li>
+    </ul>
+
+    <h2>Account / authentication</h2>
+    <p>
+      The extension uses your existing logged-in Google session in your
+      browser to drive Google Flow. It does not see, store, or transmit
+      your Google credentials — Chrome handles that.
+    </p>
+
+    <h2>Permissions</h2>
+    <p>
+      For a per-permission justification (why each Chrome permission is
+      requested), see the permission rationale document distributed with
+      the extension package.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      The extension is not directed to children under 13 and does not
+      knowingly process information from children.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      If this policy materially changes, the new version will be published
+      at this URL and the date above will be updated. Continued use of the
+      extension after a change constitutes acceptance.
+    </p>
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <p>For questions about this privacy policy:</p>
+      <ul>
+        <li>Developer: <span class="mono">meggi_dev</span></li>
+        <li>Email: <a href="mailto:replytomeggi@gmail.com">replytomeggi@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Flow Automata &nbsp;&middot;&nbsp; v 1.0.0 &nbsp;&middot;&nbsp; Built by meggi_dev
+    </footer>
+  </main>
+</body>
+</html>
