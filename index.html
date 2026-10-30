@@ -182,7 +182,7 @@
     <span class="brand">Flow Automata</span>
 
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 2026-09-07</p>
+    <p class="updated">Last updated: 2026-10-30</p>
 
     <p class="lede">
       Flow Automata does not collect, transmit, sell, share, or sync any
@@ -192,13 +192,14 @@
 
     <h2>Data the extension stores locally</h2>
     <p>
-      The following stays inside Chrome's <code>chrome.storage.local</code>
-      on your device and is never transmitted off-device by the extension:
+      The following stays on your device, in the extension's own storage
+      (Chrome's <code>chrome.storage.local</code> and the extension's
+      IndexedDB), and is never transmitted off-device by the extension:
     </p>
     <ul>
       <li>Prompts you paste into the Control tab.</li>
-      <li>Filenames of reference images you select (image bytes are kept only in memory while a job runs).</li>
-      <li>Your settings (mode, aspect ratio, output resolution, concurrent prompts, random delay).</li>
+      <li>Your most recent batches (up to 10): their prompts, settings and the reference images you attached, and how far each one got, so that a batch which stopped early can be continued. A batch is deleted once it has completed, when you press Dismiss on it, or after 14 days.</li>
+      <li>Your settings (mode, aspect ratio, output resolution, concurrent prompts, random delay, file naming).</li>
       <li>Queue state — what's pending, in-flight, completed, or failed.</li>
       <li>Diagnostic logs (kept in-memory and cleared on extension reload).</li>
     </ul>
@@ -214,11 +215,11 @@
 
     <h2>Files the extension writes</h2>
     <p>
-      Generated images are saved by Chrome's standard downloads API into
-      your Downloads folder, in a <code>flow-automata/&lt;job&gt;/</code>
-      subfolder, with predictable filenames matching your prompts. You
-      control these files; the extension does not upload, share, or read
-      them after writing.
+      Generated images and videos are saved by Chrome's standard downloads
+      API into your Downloads folder, in the subfolder you choose in the
+      side panel (<code>flow-automata</code> by default), named after your
+      prompts unless you turn renaming off. You control these files; the
+      extension does not upload, share, or read them after writing.
     </p>
 
     <h2>What the extension does NOT do</h2>
@@ -239,11 +240,16 @@
     </p>
 
     <h2>Permissions</h2>
-    <p>
-      For a per-permission justification (why each Chrome permission is
-      requested), see the permission rationale document distributed with
-      the extension package.
-    </p>
+    <p>The extension asks Chrome for:</p>
+    <ul>
+      <li><code>storage</code>: your settings, and your unfinished batches so they can be continued.</li>
+      <li><code>downloads</code>: saving the generated files, and naming them.</li>
+      <li><code>sidePanel</code>: its control panel, beside the Flow page.</li>
+      <li><code>tabs</code> and <code>activeTab</code>: finding and focusing your Flow tab.</li>
+      <li><code>background</code>: the service worker that runs batches and downloads.</li>
+      <li><code>debugger</code>: Flow ignores clicks made by scripts on its Generate button, so the extension types each prompt and presses Generate through Chrome's debugger, on Flow tabs only. It is never used to read network traffic, cookies or storage. Chrome shows a "started debugging this browser" banner while it is attached.</li>
+      <li>Site access: <code>flow.google.com</code> and Flow’s previous address <code>labs.google</code>, nothing else.</li>
+    </ul>
 
     <h2>Children</h2>
     <p>
@@ -268,7 +274,7 @@
     </section>
 
     <footer>
-      Flow Automata &nbsp;&middot;&nbsp; v 1.0.1 &nbsp;&middot;&nbsp; Built by meggi_dev
+      Flow Automata &nbsp;&middot;&nbsp; v 1.1.5 &nbsp;&middot;&nbsp; Built by meggi_dev
     </footer>
   </main>
 </body>
