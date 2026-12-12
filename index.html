@@ -182,12 +182,15 @@
     <span class="brand">Flow Automata</span>
 
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 2026-10-30</p>
+    <p class="updated">Last updated: 2026-12-12</p>
 
     <p class="lede">
-      Flow Automata does not collect, transmit, sell, share, or sync any
-      personal data. Everything the extension does happens locally in your
-      own copy of Chrome.
+      Flow Automata does not sell, share, or sync personal data, and it has
+      no analytics. Almost everything it does happens locally in your own copy
+      of Chrome. The one exception is the optional, paid characters pass: if
+      you buy or use one, the extension talks to our license server about
+      your key, as described under <a href="#characters-pass">Characters
+      pass</a>.
     </p>
 
     <h2>Data the extension stores locally</h2>
@@ -201,6 +204,9 @@
       <li>Your most recent batches (up to 10): their prompts, settings and the reference images you attached, and how far each one got, so that a batch which stopped early can be continued. A batch is deleted once it has completed, when you press Dismiss on it, or after 14 days.</li>
       <li>Your settings (mode, aspect ratio, output resolution, concurrent prompts, random delay, file naming).</li>
       <li>Queue state — what's pending, in-flight, completed, or failed.</li>
+      <li>That you have used the Rate link, so that it is not shown again.</li>
+      <li>If you have a characters pass: its key, the server's signed end date for it, when it was last checked, payments started from the panel that have not arrived yet, and the last prices the server gave.</li>
+      <li>Whether the line "Image 1 is ..." is added to prompts that use characters.</li>
       <li>Diagnostic logs (kept in-memory and cleared on extension reload).</li>
     </ul>
 
@@ -212,6 +218,12 @@
       empties. This data is used only to drive the page and is never
       transmitted by the extension to any third party.
     </p>
+    <p>
+      Before a batch, the extension checks which language the Flow page is in.
+      If it is not English, it reloads that tab in English by adding
+      <code>hl=en</code> to its address, because it finds Flow's controls by
+      their English names.
+    </p>
 
     <h2>Files the extension writes</h2>
     <p>
@@ -222,13 +234,28 @@
       extension does not upload, share, or read them after writing.
     </p>
 
+    <h2 id="characters-pass">Characters pass (version 1.2.0 and later)</h2>
+    <p>
+      Characters is a paid feature: a pass for 30 days, bought through
+      Razorpay. Nothing below happens unless you choose to buy a pass or
+      enter a key.
+    </p>
+    <ul>
+      <li><strong>When you press Pay</strong>, the extension asks our license server for a payment link, sending the currency, a random number made for that payment, and your key if you already have one. The payment page opens in a new tab.</li>
+      <li><strong>Razorpay</strong> (Razorpay Software Private Limited) takes the payment on its own page. What you enter there, such as your card or UPI details, email address or phone number, goes to Razorpay and is handled under <a href="https://razorpay.com/privacy/">Razorpay's privacy policy</a>. We never see card or bank details.</li>
+      <li><strong>Our license server</strong> then records the payment: Razorpay's payment ID and payment link ID, the amount and currency, when it was paid, whether it was refunded, and the key it was for. It does not store your name, email address, phone number or IP address. It never receives your prompts, pictures, settings or anything about Google Flow.</li>
+      <li><strong>Checking a key</strong>: when you enter a key, and about once a day while you have one, the extension sends the key to the license server and gets back the pass's end date, signed by the server. While the server cannot be reached, the signed date is used.</li>
+      <li><strong>Where it runs</strong>: the license server runs on Cloudflare Workers, and its records are kept in Cloudflare's database service. Cloudflare handles the network traffic to it, as any web host does.</li>
+      <li><strong>How long</strong>: payment records are kept for as long as tax and accounting rules require, at most 8 years, so that refunds and lost keys can be handled. You can ask for a record to be deleted, unless the law requires it to be kept.</li>
+    </ul>
+
     <h2>What the extension does NOT do</h2>
     <ul>
       <li>No analytics, telemetry, crash reporting, or remote logging.</li>
       <li>No third-party scripts. All extension code is bundled in the package.</li>
       <li>No advertising or ad-network integrations.</li>
-      <li>No data sold or shared with third parties.</li>
-      <li>No access to other websites — only <code>https://flow.google.com/*</code> and Flow’s previous address <code>https://labs.google/*</code>.</li>
+      <li>No data sold or shared with third parties. Razorpay processes payments for the characters pass, as described above.</li>
+      <li>No access to other websites — only <code>https://flow.google.com/*</code> and Flow’s previous address <code>https://labs.google/*</code>. The panel also calls our license server, for the characters pass only.</li>
       <li>No access to your browsing history, tabs of other sites, cookies, or credentials.</li>
     </ul>
 
@@ -242,10 +269,10 @@
     <h2>Permissions</h2>
     <p>The extension asks Chrome for:</p>
     <ul>
-      <li><code>storage</code>: your settings, and your unfinished batches so they can be continued.</li>
+      <li><code>storage</code>: your settings, your unfinished batches so they can be continued, and a characters pass's key.</li>
       <li><code>downloads</code>: saving the generated files, and naming them.</li>
       <li><code>sidePanel</code>: its control panel, beside the Flow page.</li>
-      <li><code>tabs</code> and <code>activeTab</code>: finding and focusing your Flow tab.</li>
+      <li><code>tabs</code> and <code>activeTab</code>: finding and focusing your Flow tab, reloading it in English before a batch if it is in another language, opening the store's review page when you click Rate, and opening Razorpay's payment page when you press Pay.</li>
       <li><code>background</code>: the service worker that runs batches and downloads.</li>
       <li><code>debugger</code>: Flow ignores clicks made by scripts on its Generate button, so the extension types each prompt and presses Generate through Chrome's debugger, on Flow tabs only. It is never used to read network traffic, cookies or storage. Chrome shows a "started debugging this browser" banner while it is attached.</li>
       <li>Site access: <code>flow.google.com</code> and Flow’s previous address <code>labs.google</code>, nothing else.</li>
@@ -269,12 +296,13 @@
       <p>For questions about this privacy policy:</p>
       <ul>
         <li>Developer: <span class="mono">meggi_dev</span></li>
+        <li>Run by: Megha Singh Shakya</li>
         <li>Email: <a href="mailto:replytomeggi@gmail.com">replytomeggi@gmail.com</a></li>
       </ul>
     </section>
 
     <footer>
-      Flow Automata &nbsp;&middot;&nbsp; v 1.1.5 &nbsp;&middot;&nbsp; Built by meggi_dev
+      Flow Automata &nbsp;&middot;&nbsp; v 1.2.0 &nbsp;&middot;&nbsp; Built by meggi_dev
     </footer>
   </main>
 </body>
